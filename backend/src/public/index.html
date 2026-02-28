@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EV Battery SoH Dashboard</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <header>
+      <h1>Edge-Based EV Battery SoH</h1>
+      <p>Real-time health monitoring and predictive insights</p>
+    </header>
+
+    <section class="top-row">
+      <div class="card">
+        <h2>Battery Selector</h2>
+        <select id="batterySelect"></select>
+        <button id="refreshBatteries">Refresh</button>
+      </div>
+
+      <div class="card gauge-card">
+        <h2>State of Health</h2>
+        <div class="gauge">
+          <div class="gauge-fill" id="sohFill"></div>
+          <div class="gauge-cover" id="sohText">--%</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Remaining Useful Life</h2>
+        <p id="rulText">--</p>
+      </div>
+    </section>
+
+    <section class="middle-row">
+      <div class="card">
+        <h2>SoH Trend</h2>
+        <canvas id="sohChart"></canvas>
+      </div>
+      <div class="card">
+        <h2>Temperature</h2>
+        <canvas id="tempChart"></canvas>
+      </div>
+    </section>
+
+    <section class="bottom-row">
+      <div class="card">
+        <h2>Alerts</h2>
+        <ul id="alertsList"></ul>
+      </div>
+      <div class="card">
+        <h2>Simulation Control</h2>
+        <p>Use this during the demo to change the ESP32 behavior.</p>
+        <label>
+          <input type="radio" name="simMode" value="normal" checked />
+          Normal degradation
+        </label>
+        <label>
+          <input type="radio" name="simMode" value="fast" />
+          Accelerated degradation
+        </label>
+        <p class="note">
+          For hackathon simplicity, this just changes how the ESP32 simulates SoH.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
+

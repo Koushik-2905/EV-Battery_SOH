@@ -1,0 +1,156 @@
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0b1220;
+  color: #e5e7eb;
+}
+
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+header {
+  margin-bottom: 16px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+header p {
+  margin: 4px 0 0;
+  color: #9ca3af;
+}
+
+section {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.card {
+  flex: 1;
+  background: #020617;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 10px 25px rgb(15 23 42 / 0.5);
+  border: 1px solid #1e293b;
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9ca3af;
+}
+
+.top-row .card:first-child {
+  max-width: 260px;
+}
+
+.gauge {
+  width: 160px;
+  height: 80px;
+  background: #020617;
+  border-radius: 80px 80px 0 0;
+  position: relative;
+  overflow: hidden;
+  margin: 16px auto;
+  border: 2px solid #1d4ed8;
+}
+
+.gauge-fill {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: center bottom;
+  background: linear-gradient(to right, #22c55e, #eab308, #ef4444);
+  transform: rotate(0deg);
+  transition: transform 0.4s ease-out;
+}
+
+.gauge-cover {
+  width: 120px;
+  height: 60px;
+  background: #020617;
+  border-radius: 60px 60px 0 0;
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+#alertsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+#alertsList li {
+  font-size: 0.9rem;
+  padding: 6px 8px;
+  margin-bottom: 4px;
+  border-radius: 8px;
+  background: #111827;
+  border-left: 3px solid #ef4444;
+}
+
+#alertsList li span.time {
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  background: #111827;
+  color: #f9fafb;
+  padding: 12px 16px;
+  border-radius: 999px;
+  box-shadow: 0 10px 25px rgb(0 0 0 / 0.5);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast.hidden {
+  display: none;
+}
+
+.note {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+@media (max-width: 900px) {
+  section {
+    flex-direction: column;
+  }
+
+  .top-row .card:first-child {
+    max-width: none;
+  }
+
+  .gauge {
+    width: 140px;
+    height: 70px;
+  }
+}
+
